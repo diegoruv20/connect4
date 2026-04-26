@@ -145,7 +145,7 @@ class QLearningAI(BaseAI):
         self._set_q(state, action, new_q)
 
 
-def train(episodes=50000, verbose=True):
+def train(episodes=50000, verbose=True, progress_callback=None):
     """Train the Q-learning agent via self-play."""
     agent1 = QLearningAI(PLAYER1, epsilon=0.3)
     agent2 = QLearningAI(PLAYER2, epsilon=0.3)
@@ -205,6 +205,9 @@ def train(episodes=50000, verbose=True):
             print(f"  Episode {total}/{episodes} | "
                   f"P1 wins: {wins[PLAYER1]} | P2 wins: {wins[PLAYER2]} | "
                   f"Draws: {wins[0]} | ε: {agent1.epsilon:.3f}")
+
+        if progress_callback and ep % 1000 == 999:
+            progress_callback(ep + 1, episodes)
 
     agent1.save()
     if verbose:
